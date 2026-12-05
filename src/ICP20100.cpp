@@ -6,9 +6,8 @@ ICP20100::ICP20100(uint8_t addr) {
 
 bool ICP20100::begin(TwoWire &wirePort) {
     _wire = &wirePort;
-    _wire->begin();
 
-    // 1. 简单的 I2C 通信测试
+    // 1. 简单的 I2C 通信测试 (复用外部已初始化的 SDA/SCL 引脚)
     _wire->beginTransmission(_addr);
     if (_wire->endTransmission() != 0) {
         return false; // I2C 总线找不到设备

@@ -42,7 +42,7 @@ public:
     // 深度睡眠
     void deepSleep();
     void initPartial();
-    
+    void drawPixel(int16_t x, int16_t y, uint16_t color) override;
 
 private:
     uint8_t *frameBuffer;     // 当前帧数据
@@ -55,7 +55,6 @@ private:
     void sendCommand(uint8_t cmd);
     void sendData(uint8_t data);
     void writeByte(uint8_t data);
-    void drawPixel(int16_t x, int16_t y, uint16_t color);
     
     // 局刷专用初始化 (魔法指令)
     

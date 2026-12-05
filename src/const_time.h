@@ -163,6 +163,21 @@ inline bool waitForInitialTimeSync(uint32_t timeoutMs = 6000) {
     return isTimeSynchronized();
 }
 
+// 获取顶部状态栏日期/网络状态文本（如 "11/30 MON"、"SYNCING.." 或 "NO WIFI"）
+inline String getStatusHeaderString() {
+    static const char* WEEKDAYS[] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
+    if (getLocalTimeFast(&timeinfo)) {
+        char buf[16];
+        int wday = (timeinfo.tm_wday >= 0 && timeinfo.tm_wday <= 6) ? timeinfo.tm_wday : 0;
+        snprintf(buf, sizeof(buf), "%02d/%02d %s", timeinfo.tm_mon + 1, timeinfo.tm_mday, WEEKDAYS[wday]);
+        return String(buf);
+    }
+    if (WiFi.status() == WL_CONNECTED) {
+        return "SYNCING..";
+    }
+    return "NO WIFI";
+}
+
 // 获取当前格式化时钟字符串（未同步时返回 "--:--"）
 inline String getClockString() {
     if (!getLocalTimeFast(&timeinfo)) {
